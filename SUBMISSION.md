@@ -1,7 +1,7 @@
 # Problem 1 – High-Precision Bond Pricing Engine
 **Candidate Name:** Shruti Rathi
 **Institution & Roll Identifier:** VIT | 23BCG10099
-**GitHub Repository Link:** <PASTE URL>
+**GitHub Repository Link:**https://github.com/Shru300/yubi-challenge-bond-pricing
 **Target Commit Hash:** <PASTE SHA>
 
 ## 1. Problem Definition
@@ -28,7 +28,7 @@ Edge cases: settlement on coupon date (zero accrual), settlement at issue/maturi
 Concurrency: pure functions + immutable bonds; `ProcessPoolExecutor.map` preserves order.
 
 ## 6. Empirical Benchmarks & Performance Metrics
-Env: Python 3.12.3, x86_64, **1 vCPU** sandbox; 1,000 seeded sample bonds (20,000 records for throughput). Latency per call: price-from-yield p50 3.8 µs / p99 8.6 µs (30-period bond); yield-from-price p50 25 µs / p99 49 µs; full record incl. schedule build p50 128 µs / p99 1.1 ms. Throughput ≈ 3,800 full records/s per core (including schedule generation). Multi-core scaling not measurable on 1 vCPU. Elasticity on synthetic RFQs (true ε = −2.2): estimate −2.24, CI95 (−2.50, −1.99). Baseline: sample data is synthetic and seeded (42); curve is illustrative.
+Env: Python 3.12.3, x86_64, **1 vCPU** sandbox; 1,000 seeded sample bonds (20,000 records for throughput). Latency per call: price-from-yield p50 3.8 µs / p99 8.6 µs (30-period bond); yield-from-price p50 25 µs / p99 49 µs; full record incl. schedule build p50 128 µs / p99 1.1 ms. about 1,700 records/s on 1 worker and about 7,700/s on 4 workers(including schedule generation). Multi-core scaling not measurable on 1 vCPU. Elasticity on synthetic RFQs (true ε = −2.2): estimate −2.24, CI95 (−2.50, −1.99). Baseline: sample data is synthetic and seeded (42); curve is illustrative.
 
 ## 7. Trade-Off Analysis & Scalability Limits
 Float vs Decimal: speed vs exactness (mitigated by reference tests). Python vs compiled: readability and zero dependencies vs raw speed. At 10× scale the bottleneck is schedule generation (full record ≈128 µs vs 3.8 µs to reprice a built bond) and Python loops over long (monthly, 30y) bonds. Remediation: cache schedules keyed by term sheet, vectorise/port the pricing kernel to Rust or NumPy, shard by bond over workers, and stream results.
