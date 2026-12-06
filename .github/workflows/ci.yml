@@ -1,0 +1,9 @@
+name: ci
+on: [push]
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t yubi-bond-engine .
+      - run: docker run --rm yubi-bond-engine
