@@ -1,0 +1,12 @@
+[project]
+name = "bondengine"
+version = "1.0.0"
+requires-python = "==3.12.*"
+dependencies = []          # intentionally empty: stdlib only => perfect reproducibility
+
+[build-system]
+requires = ["setuptools==75.1.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
